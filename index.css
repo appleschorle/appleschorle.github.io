@@ -138,3 +138,8 @@ code {
   padding: 1rem;
   background: var(--gruvbox-bg-5);
 }
+
+.inline-code {
+  display: inline;
+  padding: 0.1rem;
+}
