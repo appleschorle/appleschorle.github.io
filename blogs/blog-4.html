@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Portfolio of Eugene Park. Showcasing experience, skills and hobbies."
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/icons/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/icons/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/icons/favicon-16x16.png"
+    />
+    <link rel="manifest" href="/site.webmanifest" />
+    <title>Portfolio - Blogs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link href="/index.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <div class="container">
+      <nav>
+        <a href="/index.html">Home</a> <a href="/background.html">Background</a>
+        <a href="/random.html">Random</a> <a href="/blogs.html">Blogs</a>
+      </nav>
+      <h1>Trickster: Using Magic to Make a Wizard-Like Card Game</h1>
+
+      <video
+        class="blog-img"
+        autoplay
+        muted
+        loop
+        playsinline
+        poster="/static/trickster-demo-poster.jpg"
+        aria-label="Screen recording of a Trickster game being created and played"
+      >
+        <source src="/static/trickster-demo.webm" type="video/webm" />
+        <source src="/static/trickster-demo.mp4" type="video/mp4" />
+      </video>
+      <p class="blog-meta">
+        <time datetime="2026-12-07">December 7th, 2026</time>
+        <time datetime="PT8M">8 min read</time>
+      </p>
+      <h2>To Make a Sandwich, You First Need to Invent the Universe</h2>
+      <p>
+        While I was living abroad in Sweden, my German friends and I discovered
+        a good way to stay connected: board games! Especially one called Wizard,
+        which we have played semi-regularly ever since. And it has been a lot of
+        fun (especially when you win, when you manage to trip up someone else's
+        bid, or in the best case both). It is a really fun (albeit triggering)
+        game and easy to get into. I can only recommend trying it out.
+      </p>
+      <p>
+        However, there was one thing that reduced my fun just a little bit: the
+        website we used to play on was really buggy. On the one hand, I can
+        understand it (someone put their best effort into offering a game for
+        free on the internet, probably programmed in their spare time). On the
+        other hand, the nature of the bugs and their frequency were super
+        frustrating.
+      </p>
+      <p>
+        Every time we gathered to play, it took at least 20 minutes just to get
+        going. The login was buggy, accounts would randomly get disabled, game
+        invitations would not show up or were super hard to find, and one
+        accidental refresh might throw us out of the game and we would have to
+        start all over again. So after enduring it for a few months, I decided
+        that this was not acceptable. Why wait for someone else to fix it or
+        write a new game when I have the skills and toolset to solve this
+        problem myself?
+      </p>
+
+      <h2>My Deck of Cards</h2>
+      <p>I had four main goals:</p>
+      <ol class="suit-list">
+        <li>
+          <strong>Don't spend too much time on it.</strong> Keep it simple.
+        </li>
+        <li>
+          <strong>The game should work, and work well.</strong> No 20-minute
+          warm-up rituals. The site should not break on a simple refresh.
+        </li>
+        <li>
+          <strong>It should not cost a fortune.</strong> Neither to host nor to
+          maintain.
+        </li>
+        <li>
+          <strong>It should still be fun to play!</strong> Perhaps by adding one
+          or two features to enhance the game experience.
+        </li>
+      </ol>
+      <p>
+        So early on, I decided to use AI assistance heavily to stay speedy, and
+        to choose a simple stack that favors time efficiency. The app is a React
+        frontend (some reactivity is not too bad for a game with change events
+        and a clear state model) embedded into a Go backend, which both serves
+        the frontend and acts as the authoritative game server.
+      </p>
+      <p>
+        To fulfill my second goal, I chose an easily testable architecture and
+        approach, so that I, or rather my dear AI friend and apprentice Claude
+        (dystopia has arrived), could write a lot of tests.
+      </p>
+      <p>
+        For my tech stack I went with Go and React. Go ties in well with my
+        third goal, as it is lightweight on resources and very easy to deploy as
+        a single binary on a bare-metal server, which saves both money and time
+        (and time is money).
+      </p>
+      <p>
+        I also sketched out the game design with my AI first, to make the game
+        more intuitive to play, and added a few extra features, such as counting
+        the aces and jokers you have already seen. In additiona to that I also
+        added bots in case you are missing a player or two, all to fulfill goal
+        number 4.
+      </p>
+
+      <h2>The Spellbook</h2>
+      <p>
+        So I recently read Uncle Bob's book
+        <em>Clean Architecture</em>, and while Uncle Bob is a controversial
+        figure (hated by many, worshipped by many), I took a lot of good things
+        from the book and saw this as the opportunity to try out what he
+        describes.
+      </p>
+      <p>
+        The thing that I took away from the book was to be intentional about
+        dependencies and imports, in order to protect modules and limit the
+        blast radius of a change, as well as to stay flexible (or, as he calls
+        it, soft, as in software) and testable. So following it, the backend is
+        split into three layers, and the one rule is that dependencies only ever
+        point inward. The outer layer knows about the inner ones, never the
+        other way around.
+      </p>
+      <figure class="diagram">
+        <svg
+          viewBox="0 0 480 360"
+          role="img"
+          aria-labelledby="arch-title arch-desc"
+        >
+          <title id="arch-title">Trickster backend architecture</title>
+          <desc id="arch-desc">
+            Three nested layers: adapters on the outside, application in the
+            middle, domain at the core. Dependencies point inward.
+          </desc>
+          <defs>
+            <marker
+              id="arrow"
+              viewBox="0 0 10 10"
+              refX="9"
+              refY="5"
+              markerWidth="7"
+              markerHeight="7"
+              orient="auto-start-reverse"
+            >
+              <path d="M0,0 L10,5 L0,10 z" class="arrow-head" />
+            </marker>
+          </defs>
+          <rect
+            class="layer adapters"
+            x="8"
+            y="8"
+            width="464"
+            height="300"
+            rx="14"
+          />
+          <text class="layer-name adapters" x="24" y="36">adapters/</text>
+          <text class="layer-note" x="24" y="56">
+            websocket · web · cookies
+          </text>
+
+          <rect
+            class="layer application"
+            x="58"
+            y="74"
+            width="364"
+            height="216"
+            rx="12"
+          />
+          <text class="layer-name application" x="74" y="100">
+            application/
+          </text>
+          <text class="layer-note" x="74" y="120">Game · Hub · ports</text>
+
+          <rect
+            class="layer domain"
+            x="118"
+            y="140"
+            width="244"
+            height="132"
+            rx="10"
+          />
+          <text class="layer-name domain" x="240" y="186" text-anchor="middle">
+            domain/
+          </text>
+          <text class="layer-note" x="240" y="212" text-anchor="middle">
+            cards · tricks · scoring
+          </text>
+          <text class="layer-note" x="240" y="236" text-anchor="middle">
+            no I/O, no frameworks
+          </text>
+
+          <line
+            class="dep"
+            x1="16"
+            y1="206"
+            x2="54"
+            y2="206"
+            marker-end="url(#arrow)"
+          />
+          <line
+            class="dep"
+            x1="66"
+            y1="206"
+            x2="114"
+            y2="206"
+            marker-end="url(#arrow)"
+          />
+          <line
+            class="dep"
+            x1="464"
+            y1="206"
+            x2="426"
+            y2="206"
+            marker-end="url(#arrow)"
+          />
+          <line
+            class="dep"
+            x1="414"
+            y1="206"
+            x2="366"
+            y2="206"
+            marker-end="url(#arrow)"
+          />
+
+          <text class="layer-note" x="240" y="340" text-anchor="middle">
+            dependencies point inward ⟶
+          </text>
+        </svg>
+      </figure>
+      <p>
+        At the core lives the <strong>domain</strong>: the pure rules of the
+        game. Cards, dealing, trump, who wins a trick and how scoring works.
+      </p>
+      <figure class="snippet">
+        <figcaption>backend/internal/domain/scoring.go</figcaption>
+        <pre><code>func CalculateRoundScore(bid, tricksWon int) int {
+	if bid == tricksWon {
+		return 20 + 10*bid
+	}
+	diff := bid - tricksWon
+	if diff < 0 {
+		diff = -diff
+	}
+	return -10 * diff
+}</code></pre>
+      </figure>
+      <p>
+        As you can see, the domain contains pure Go, free from all frameworks
+        and other dependencies. It has no idea that websockets, browsers or even
+        players with names exist, which makes it a joy to unit test.
+      </p>
+      <p>
+        Around it sits the <strong>application / use case</strong> layer. Here
+        the domain is used to do interesting things for the player, such as
+        starting the game, placing a bid or finishing a round:
+      </p>
+      <figure class="snippet">
+        <figcaption>backend/internal/application/game.go</figcaption>
+        <pre><code>func (g *Game) finishRoundLocked() {
+	for _, player := range g.players {
+		standing := g.standings[player.ID]
+		bid := 0
+		if standing.Bid != nil {
+			bid = *standing.Bid
+		}
+		standing.Score += domain.CalculateRoundScore(bid, standing.TricksWon)
+		g.standings[player.ID] = standing
+	}
+
+	g.phase = PhaseRoundScored
+	g.scheduleLocked(roundScoredPause, g.startNextRoundLocked)
+}</code></pre>
+      </figure>
+      <p>
+        However, that usually involves the outside world, such as sending the
+        results to the client, and that lives on the outermost layer. To
+        keep the dependencies pointing inward, we use interfaces to invert them.
+      </p>
+      <p>
+        The <strong>adapters</strong> on the outside are where the messy real
+        world happens: the websocket server, session cookies and serving the
+        frontend. Take sending the new state to the players after a round is
+        scored. The application layer needs to do it, but it is not allowed to
+        know <em>how</em>. So it only defines a tiny interface, a port:
+      </p>
+      <figure class="snippet">
+        <figcaption>backend/internal/application/ports.go</figcaption>
+        <pre><code>type Publisher interface {
+	PublishState(playerID string, view View)
+}</code></pre>
+      </figure>
+      <p>
+        The websocket server on the outside implements it. It finds the player's
+        connection and turns the view into a message for the wire:
+      </p>
+      <figure class="snippet">
+        <figcaption>backend/internal/adapters/ws/server.go</figcaption>
+        <pre><code>func (s *Server) PublishState(playerID string, view application.View) {
+	s.mu.Lock()
+	var conn *connection
+	if sess, ok := s.seats[playerID]; ok {
+		conn = sess.conn
+	}
+	s.mu.Unlock()
+
+	if conn != nil {
+		conn.send(outgoingStateMessage{Type: "state", State: toStateDTO(view)})
+	}
+}</code></pre>
+      </figure>
+
+      <h2>Stop Looking at my Cards!</h2>
+      <img
+        class="blog-img"
+        src="/static/liars-bar-meme.png"
+        alt="Online game character cheats in a card game"
+      />
+
+      <p>
+        The server acts as both an authoritative game server and a web server.
+        We also make sure that our traffic is encrypted, so none of my cheating
+        friends can see my payload (and, more importantly, my cards!). Once a
+        player joins a game, everything goes over a single websocket per player.
+        On the way from your browser to the game, a message takes this route:
+      </p>
+      <ol class="flow" aria-label="Request path">
+        <li><strong>Browser</strong><span>React + websocket</span></li>
+        <li><strong>Cloudflare</strong><span>TLS, edge</span></li>
+        <li><strong>cloudflared</strong><span>outbound tunnel</span></li>
+        <li><strong>Go server</strong><span>127.0.0.1 only</span></li>
+      </ol>
+      <p>
+        The server itself only listens on loopback, and
+        <code class="inline-code">cloudflared</code> opens an
+        <em>outbound</em> tunnel to Cloudflare. So there is no open port, opened
+        due to the game, on the machine at all, and Cloudflare handles TLS for
+        me.
+      </p>
+      <p>A few more things that keep the connection healthy:</p>
+      <ul class="suit-list">
+        <li>
+          A ping every 25 seconds, and a connection that stays silent for 60
+          seconds is considered dead.
+        </li>
+        <li>
+          A newer connection for the same session (a second tab) replaces the
+          old one, so you can't accidentally play from two tabs.
+        </li>
+        <li>
+          Each connection has a small outgoing queue. A client that stops
+          reading gets disconnected instead of slowing down the whole table.
+        </li>
+        <li>
+          Your seat belongs to your session cookie, not the connection, so a
+          refresh or flaky Wi-Fi won't cost you your seat. The client reconnects
+          with exponential backoff and picks up where you left off.
+        </li>
+      </ul>
+
+      <h2>Defense Against the Dark Arts</h2>
+      <p>
+        It is a card game for friends, but it is still on the public internet,
+        so I wanted to be a bit careful. The main thing:
+      </p>
+      <p>
+        <strong>Rate limits everywhere</strong> (fun fact: the previous website
+        we played on banned one of my accounts after I spammed the invitation
+        button ten times out of frustration that my friend never received the
+        invitation). Simple token buckets, kept in memory:
+      </p>
+      <div class="table-wrap">
+        <table class="limits">
+          <thead>
+            <tr>
+              <th>What</th>
+              <th>Limit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>New sessions per IP</td>
+              <td>burst 20, then 1/s</td>
+            </tr>
+            <tr>
+              <td>New tables per IP</td>
+              <td>burst 5, then 1 per 30s</td>
+            </tr>
+            <tr>
+              <td>Messages per connection</td>
+              <td>burst 30, then 10/s</td>
+            </tr>
+            <tr>
+              <td>Concurrent connections</td>
+              <td>20 per IP, 2000 total</td>
+            </tr>
+            <tr>
+              <td>Tables</td>
+              <td>500 total</td>
+            </tr>
+            <tr>
+              <td>Message size</td>
+              <td>4 KB</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>And the usual hygiene:</strong></p>
+      <ul class="suit-list">
+        <li>
+          The session cookie is <code class="inline-code">HttpOnly</code>,
+          <code class="inline-code">Secure</code> and
+          <code class="inline-code">SameSite=Strict</code>, and websocket
+          upgrades are only accepted from the game's own origin.
+        </li>
+        <li>
+          A strict Content Security Policy (only scripts, styles and fonts from
+          the server itself), plus HSTS,
+          <code class="inline-code">nosniff</code>
+          and no framing.
+        </li>
+        <li>
+          Every command is validated on the server: bids, trump suits, cards,
+          player names (24 characters, no control characters).
+        </li>
+        <li>CI tests, lints and scans.</li>
+      </ul>
+      <p>
+        PS to all the hackers and DDoSers: please be nice and spare me, I beg
+        you!
+      </p>
+
+      <h2>The Sorcerer's Apprentice</h2>
+      <p>
+        Not gonna lie, <s>I haven't written all of the code</s>, in fact I have
+        written none of it. I also did not design the game (art was my worst
+        subject in school), nor did I come up with all the limits and security
+        best practices by myself. It's magic! I can't put it any other way.
+        So-called "weekend projects" have really become weekend projects, where
+        you can spend minimal effort and still get a decent result.
+      </p>
+      <p>
+        Of course, I still own all of it: I read, or at least skimmed, most of
+        the code myself, and I had to guide it toward the things I wanted. But
+        still, the speed is amazing. What will that bring in the future, and is
+        it good or bad for my programming career that has only just started? And
+        more importantly, am I the sorcerer or already the apprentice?
+      </p>
+
+      <h2>Game Night</h2>
+      <p>
+        All in all, it was a lot of fun to finally ship a project again after a
+        long time!
+      </p>
+      <p>
+        If you want, you can try it yourself here:
+        <a href="https://trickster.appleschorle.dev"
+          >trickster.appleschorle.dev</a
+        >
+        (you need at least three players, or add some bots), and the source code
+        is on
+        <a href="https://github.com/appleschorle/trickster">GitHub</a>. I hope
+        you will have as much fun playing as I had creating it. May your bids
+        always be right, and your friends' never.
+      </p>
+    </div>
+  </body>
+</html>

@@ -143,3 +143,187 @@ code {
   display: inline;
   padding: 0.1rem;
 }
+
+pre {
+  margin: 0;
+}
+
+.snippet {
+  margin: 1.5rem 0;
+}
+
+.snippet figcaption {
+  padding: 0.3rem 1rem;
+  font-size: 0.8rem;
+  color: var(--gruvbox-bg-0);
+  background: var(--gruvbox-aqua);
+}
+
+.suit-list {
+  list-style: none;
+  padding-left: 0;
+  line-height: 1.6;
+}
+
+.suit-list li {
+  position: relative;
+  padding-left: 2rem;
+  margin-bottom: 0.6rem;
+}
+
+.suit-list li::before {
+  position: absolute;
+  left: 0.4rem;
+  font-weight: bold;
+}
+
+.suit-list li:nth-child(4n + 1)::before {
+  content: "♠";
+  color: var(--gruvbox-blue);
+}
+
+.suit-list li:nth-child(4n + 2)::before {
+  content: "♥";
+  color: var(--gruvbox-red);
+}
+
+.suit-list li:nth-child(4n + 3)::before {
+  content: "♦";
+  color: var(--gruvbox-orange);
+}
+
+.suit-list li:nth-child(4n + 4)::before {
+  content: "♣";
+  color: var(--gruvbox-green);
+}
+
+.diagram {
+  margin: 1.5rem auto;
+  max-width: 520px;
+}
+
+.diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: inherit;
+}
+
+.diagram .layer {
+  fill: none;
+  stroke-width: 2;
+}
+
+.diagram .layer.adapters {
+  stroke: var(--gruvbox-blue);
+}
+
+.diagram .layer.application {
+  stroke: var(--gruvbox-yellow);
+}
+
+.diagram .layer.domain {
+  stroke: var(--gruvbox-green);
+  fill: var(--gruvbox-bg-5);
+}
+
+.diagram .layer-name {
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.diagram .layer-name.adapters {
+  fill: var(--gruvbox-blue);
+}
+
+.diagram .layer-name.application {
+  fill: var(--gruvbox-yellow);
+}
+
+.diagram .layer-name.domain {
+  fill: var(--gruvbox-green);
+}
+
+.diagram .layer-note {
+  font-size: 14px;
+  fill: var(--gruvbox-fg-0);
+}
+
+.diagram .dep {
+  stroke: var(--gruvbox-purple);
+  stroke-width: 2;
+}
+
+.diagram .arrow-head {
+  fill: var(--gruvbox-purple);
+}
+
+.flow {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1.6rem;
+}
+
+.flow li {
+  position: relative;
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--gruvbox-aqua);
+  text-align: center;
+}
+
+.flow li span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--gruvbox-purple);
+}
+
+.flow li + li::before {
+  content: "↓";
+  position: absolute;
+  top: -1.55rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--gruvbox-yellow);
+}
+
+@media (min-width: 700px) {
+  .flow {
+    flex-direction: row;
+  }
+
+  .flow li {
+    flex: 1;
+  }
+
+  .flow li + li::before {
+    content: "→";
+    top: 50%;
+    left: -1.25rem;
+    transform: translateY(-50%);
+  }
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.limits {
+  border-collapse: collapse;
+  margin: 1rem 0;
+  width: 100%;
+}
+
+.limits th,
+.limits td {
+  padding: 0.4rem 0.8rem;
+  text-align: left;
+  border-bottom: 1px solid var(--gruvbox-bg-5);
+}
+
+.limits th {
+  color: var(--gruvbox-orange);
+}
